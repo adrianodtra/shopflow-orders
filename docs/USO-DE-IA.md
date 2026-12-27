@@ -24,10 +24,12 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 8 | 2026-12-27 | Criar este registro em `docs/USO-DE-IA.md` | Aprovado | Pedido pelo dono, aceito como proposto | `344d48c` |
 | 9 | 2026-12-27 | A IA commita sempre, mas só depois da aprovação de cada commit | Aprovado | O dono escolheu essa opção; push, merge e tag continuam dele | `70a7651` |
 | 10 | 2026-12-27 | `Directory.Build.props` com analyzers recomendados e qualquer aviso quebrando o build | Aprovado | Aceito como proposto | `84b9695` |
-| 11 | 2026-12-27 | Solução com 5 projetos em `src/` e as referências da regra de dependência | Aprovado | Aceito como proposto | commit `chore: cria solução e projetos das camadas` |
+| 11 | 2026-12-27 | Solução com 5 projetos em `src/` e as referências da regra de dependência | Aprovado | Aceito como proposto | `425c6bf` |
+| 12 | 2026-12-27 | 5 projetos de teste com xUnit v3, versões de pacote centralizadas e `nuget.config` no repo | Aprovado | Aceito como proposto, inclusive ignorar projeto sem teste por enquanto | commit `test: cria projetos de teste` |
 
 ## Erros da IA e como foram percebidos
 
 | Data | O que estava errado | Como foi percebido | Correção |
 |---|---|---|---|
 | 2026-12-27 | As regras de nome do `.editorconfig` não geravam aviso no build | Teste da própria IA com código errado de propósito | `IDE1006` ligado como `warning`, antes do commit `51f2e9e` |
+| 2026-12-27 | Os projetos de teste foram montados para o modo antigo (VSTest), que o xUnit v3 atual não aceita mais | `dotnet test` falhou na primeira execução | Microsoft.Testing.Platform ligado no `global.json` e dois pacotes removidos, antes do commit |
