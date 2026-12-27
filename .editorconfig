@@ -64,3 +64,7 @@ dotnet_naming_style.i_prefix.required_prefix = I
 dotnet_naming_rule.interfaces_i_prefix.symbols = interfaces
 dotnet_naming_rule.interfaces_i_prefix.style = i_prefix
 dotnet_naming_rule.interfaces_i_prefix.severity = warning
+
+# nome de teste usa underline: Cancel_WhenOrderIsPaid_ReturnsAlreadyPaidError
+[tests/**.cs]
+dotnet_diagnostic.CA1707.severity = none
