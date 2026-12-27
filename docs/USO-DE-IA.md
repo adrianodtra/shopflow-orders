@@ -23,7 +23,8 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 7 | 2026-12-27 | Definir o que fazer se o pagamento for aprovado depois do cancelamento | Pendente | Decidir até o M6, junto com o payments | |
 | 8 | 2026-12-27 | Criar este registro em `docs/USO-DE-IA.md` | Aprovado | Pedido pelo dono, aceito como proposto | `344d48c` |
 | 9 | 2026-12-27 | A IA commita sempre, mas só depois da aprovação de cada commit | Aprovado | O dono escolheu essa opção; push, merge e tag continuam dele | `70a7651` |
-| 10 | 2026-12-27 | `Directory.Build.props` com analyzers recomendados e qualquer aviso quebrando o build | Aprovado | Aceito como proposto | commit `chore: configura analyzers e warnings como erro` |
+| 10 | 2026-12-27 | `Directory.Build.props` com analyzers recomendados e qualquer aviso quebrando o build | Aprovado | Aceito como proposto | `84b9695` |
+| 11 | 2026-12-27 | Solução com 5 projetos em `src/` e as referências da regra de dependência | Aprovado | Aceito como proposto | commit `chore: cria solução e projetos das camadas` |
 
 ## Erros da IA e como foram percebidos
 
