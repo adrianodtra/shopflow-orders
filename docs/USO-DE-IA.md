@@ -17,8 +17,8 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 1 | 2026-12-27 | Tornar o repo público, por causa da branch protection e do SonarCloud | Aprovado | Autorizado pelo dono | repo público |
 | 2 | 2026-12-27 | `.gitignore`, `.editorconfig` e `global.json` | Aprovado | Commit autorizado pelo dono | `51f2e9e` |
 | 3 | 2026-12-27 | Entregar o commit pronto para o dono fazer à mão (convenções, seção 6.1) | Alterado | O dono autorizou a IA a fazer o commit e pediu este registro | `51f2e9e` |
-| 4 | 2026-12-27 | Incluir `Email` no evento `OrderPlaced`, porque o contrato exige `customerEmail` | Aprovado | Aceito como proposto | commit `docs: alinha evento, PaymentId e status com os contratos` |
-| 5 | 2026-12-27 | Guardar o `PaymentId` em `Order`, para a idempotência de `ConfirmPayment` | Aprovado | Aceito como proposto | commit `docs: alinha evento, PaymentId e status com os contratos` |
+| 4 | 2026-12-27 | Incluir `Email` no evento `OrderPlaced`, porque o contrato exige `customerEmail` | Aprovado | Aceito como proposto | `4dc1197` |
+| 5 | 2026-12-27 | Guardar o `PaymentId` em `Order`, para a idempotência de `ConfirmPayment` | Aprovado | Aceito como proposto | `4dc1197` |
 | 6 | 2026-12-27 | Usar `AwaitingPayment` no lugar de `Pending` nas convenções | Aprovado | Decidido junto com o glossário; vale para todos os repos | `docs/GLOSSARIO.md` |
 | 7 | 2026-12-27 | Definir o que fazer se o pagamento for aprovado depois do cancelamento | Pendente | Decidir até o M6, junto com o payments | |
 | 8 | 2026-12-27 | Criar este registro em `docs/USO-DE-IA.md` | Aprovado | Pedido pelo dono, aceito como proposto | `344d48c` |
@@ -40,7 +40,13 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 24 | 2026-12-27 | ADR 0002: despachante próprio no lugar do MediatR | Aprovado | Aceito como proposto | `f442edd` |
 | 25 | 2026-12-27 | ADR 0003: CQRS sem event sourcing | Aprovado | Aceito como proposto | `68e6d30` |
 | 26 | 2026-12-27 | Glossário do contexto Ordering, com nomes a evitar | Aprovado | Aceito como proposto | `048f50c` |
-| 27 | 2026-12-27 | Push e abertura do PR dos ADRs pela IA | Aprovado | O dono escolheu a opção com push, só para este PR | branch `docs/7-adrs-e-glossario` |
+| 27 | 2026-12-27 | Push e abertura do PR dos ADRs pela IA | Aprovado | O dono escolheu a opção com push, só para este PR | PR #8 |
+| 28 | 2026-12-27 | Começar o M1 antes do SonarCloud | Aprovado | O dono escolheu essa ordem; o SonarCloud precisa estar pronto até o fim do M1 | issue #9 |
+| 29 | 2026-12-27 | `Result` e `Error`, com conversão automática e Shouldly nos testes | Aprovado | Aceito como proposto | `fb200e6` |
+| 30 | 2026-12-27 | `ValueObject` como `record` abstrato, no lugar da classe com lista de componentes | Aprovado | Aceito como proposto | `14d4c96` |
+| 31 | 2026-12-27 | `Entity` com igualdade por tipo e id, recusando id vazio | Aprovado | Aceito como proposto | `8c00e2d` |
+| 32 | 2026-12-27 | Não criar o `StronglyTypedId` previsto no roadmap | Aprovado | Os ids serão `readonly record struct`, como nas convenções | `8c00e2d` |
+| 33 | 2026-12-27 | `AggregateRoot` e `IDomainEvent`, com push e abertura do PR pela IA | Aprovado | O dono escolheu a opção com push, só para este PR | commit `feat(kernel): adiciona AggregateRoot com eventos de domínio` |
 
 ## Erros da IA e como foram percebidos
 

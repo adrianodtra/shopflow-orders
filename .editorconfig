@@ -68,3 +68,7 @@ dotnet_naming_rule.interfaces_i_prefix.severity = warning
 # nome de teste usa underline: Cancel_WhenOrderIsPaid_ReturnsAlreadyPaidError
 [tests/**.cs]
 dotnet_diagnostic.CA1707.severity = none
+
+# Error so eh palavra reservada no VB, e aqui eh tudo c#
+[src/Orders.SharedKernel/Error.cs]
+dotnet_diagnostic.CA1716.severity = none
