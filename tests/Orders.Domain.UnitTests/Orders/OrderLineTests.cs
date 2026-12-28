@@ -1,5 +1,6 @@
 using Orders.Domain.Common;
 using Orders.Domain.Orders;
+using static Orders.Domain.UnitTests.Orders.Sample;
 
 namespace Orders.Domain.UnitTests.Orders;
 
@@ -52,13 +53,4 @@ public class OrderLineTests
     [Fact]
     public void Merge_WhenSkusDiffer_Throws() =>
         Should.Throw<ArgumentException>(() => Line("CANECA-01", 1, 1050).Merge(Line("CAMISETA-01", 1, 1050)));
-
-    private static OrderLine Line(string sku, int quantity, long cents) =>
-        OrderLine.Create(SkuOf(sku), QuantityOf(quantity), Brl(cents)).Value;
-
-    private static Sku SkuOf(string value) => Sku.Create(value).Value;
-
-    private static Quantity QuantityOf(int value) => Quantity.Create(value).Value;
-
-    private static Money Brl(long cents) => Money.Create(cents, Currency.Brl).Value;
 }
