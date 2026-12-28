@@ -26,7 +26,9 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 10 | 2026-12-27 | `Directory.Build.props` com analyzers recomendados e qualquer aviso quebrando o build | Aprovado | Aceito como proposto | `84b9695` |
 | 11 | 2026-12-27 | Solução com 5 projetos em `src/` e as referências da regra de dependência | Aprovado | Aceito como proposto | `425c6bf` |
 | 12 | 2026-12-27 | 5 projetos de teste com xUnit v3, versões de pacote centralizadas e `nuget.config` no repo | Aprovado | Aceito como proposto, inclusive ignorar projeto sem teste por enquanto | `40b7949` |
-| 13 | 2026-12-27 | README inicial, com link para este registro | Aprovado | Aceito como proposto | commit `docs: adiciona README inicial` |
+| 13 | 2026-12-27 | README inicial, com link para este registro | Aprovado | Aceito como proposto | `626311c` |
+| 14 | 2026-12-27 | Deixar o `git push` com o dono, como diz a regra | Alterado | O dono autorizou a IA a fazer o push deste PR; a regra não mudou e o merge foi do dono | PR #2 |
+| 15 | 2026-12-27 | Workflow do GitHub Actions com format, build e testes | Aprovado | Aceito como proposto | commit `ci: adiciona workflow com build, format e testes` |
 
 ## Erros da IA e como foram percebidos
 
