@@ -6,7 +6,7 @@ Serviço de pedidos do **ShopFlow**, uma plataforma de pedidos com pagamento div
 
 É também a referência de **Clean Architecture, DDD e CQRS** para os outros backends do ecossistema.
 
-> **Em construção.** Hoje o repo tem a estrutura da solução; as regras de negócio começam no próximo marco. O plano completo está no [roadmap](docs/ROADMAP.md).
+> **Em construção.** O domínio está sendo escrito; ainda não há endpoints, banco nem mensageria. O plano completo está no [roadmap](docs/ROADMAP.md).
 
 ## Arquitetura
 

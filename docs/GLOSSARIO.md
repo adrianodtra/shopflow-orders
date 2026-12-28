@@ -16,8 +16,9 @@ Os termos do negócio e seus nomes no código. O código usa **exatamente** este
 
 | Negócio | Código | Definição |
 |---|---|---|
-| Dinheiro | `Money` | Valor em centavos mais a moeda. Moedas diferentes não se somam |
-| SKU | `Sku` | Código que identifica o produto. Não se repete no pedido: se vier duas vezes, as quantidades se somam |
+| Dinheiro | `Money` | Valor em centavos, a partir de zero, mais a moeda. Moedas diferentes não se somam |
+| Moeda | `Currency` | Em que moeda está o valor. Por enquanto, só `BRL` |
+| SKU | `Sku` | Código que identifica o produto, sem diferença entre maiúsculas e minúsculas. Não se repete no pedido: se vier duas vezes, as quantidades se somam |
 | Quantidade | `Quantity` | Unidades de um SKU, de 1 a 100 |
 | E-mail | `Email` | Endereço do cliente para os avisos sobre o pedido |
 
