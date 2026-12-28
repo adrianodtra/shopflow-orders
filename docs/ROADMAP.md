@@ -48,7 +48,7 @@ shopflow-orders/
 │   │   │   ├── Events/                 # OrderPlaced, OrderPaid, OrderCancelled (eventos de DOMÍNIO)
 │   │   │   ├── OrderErrors.cs          # erros de negócio do agregado
 │   │   │   └── IOrderRepository.cs
-│   │   └── Common/                     # Money, Sku, Email, Quantity, CustomerId
+│   │   └── Common/                     # Money, Sku, Email, Quantity, CustomerId, PaymentId
 │   ├── Orders.Application/
 │   │   ├── Abstractions/
 │   │   │   ├── Messaging/              # ICommand, IQuery, ICommandHandler, IQueryHandler, IDispatcher
@@ -105,16 +105,16 @@ shopflow-orders/
 | Cancelar | `Order.Cancel(reason)` | Pelo cliente (só antes de pago) ou por pagamento recusado |
 
 **Agregado `Order`**
-- Raiz `Order`: `OrderId`, `CustomerId`, `Email`, `OrderLine`s, `Total` (`Money`, calculado), `Status`, `PlacedAt`, `PaidAt`, `CancelledAt`, `CancellationReason`.
+- Raiz `Order`: `OrderId`, `CustomerId`, `Email`, `OrderLine`s, `Total` (`Money`, calculado), `Status`, `PlacedAt`, `PaymentId` (vazio até pagar), `PaidAt`, `CancelledAt`, `CancellationReason`.
 - **Factory:** `Order.Place(customerId, email, lines, clock) : Result<Order>`. Valida as invariantes e levanta `OrderPlaced`.
 - **Comportamentos:** `ConfirmPayment(paymentId, clock)`, `Cancel(reason, clock)`, cada um retornando `Result` e levantando o evento correspondente.
 - **Invariantes:** ao menos 1 linha; SKU não repete (as quantidades se somam); quantidade entre 1 e 100; todas as linhas na mesma moeda; total = soma das linhas; as linhas não mudam depois de colocado.
 - **Máquina de estados:** `AwaitingPayment → Paid`, `AwaitingPayment → Cancelled`. Qualquer outra transição retorna `OrderErrors.InvalidTransition` (sem exceção).
 - **Idempotência no domínio:** `ConfirmPayment` num pedido já pago com o mesmo `paymentId` é um *no-op* de sucesso; com outro `paymentId`, retorna erro.
-- **Value Objects:** `Money` (centavos `long` + `Currency`; soma de moedas diferentes é um erro), `Sku`, `Email`, `Quantity`, `CustomerId`.
+- **Value Objects:** `Money` (centavos `long` + `Currency`; soma de moedas diferentes é um erro), `Sku`, `Email`, `Quantity`, `CustomerId`, `PaymentId`.
 
 **Eventos de domínio vs. de integração**
-- O domínio levanta `OrderPlaced(OrderId, CustomerId, IReadOnlyList<OrderLine>, Money)`.
+- O domínio levanta `OrderPlaced(OrderId, CustomerId, Email, IReadOnlyList<OrderLine>, Money)`.
 - `OrderPlacedDomainEventHandler` (Application) faz duas coisas **na mesma transação**:
   1. atualiza o read model `order_summaries`;
   2. traduz para `OrderCreatedIntegrationEvent` v1 (contrato das convenções) e grava no Outbox.
@@ -162,7 +162,7 @@ Cada item é **uma issue e um PR**, com 3 a 8 commits em média.
 
 ### M1 — Shared Kernel e domínio puro (≈ 6 PRs)
 6. `feat(kernel)`: `Entity<TId>`, `AggregateRoot<TId>` (lista de eventos de domínio), `ValueObject`, `IDomainEvent`, `Result`/`Result<T>`/`Error` + testes.
-7. `feat(domain)`: value objects `Money`, `Sku`, `Email`, `Quantity`, `CustomerId` + testes (inclusive igualdade e entradas inválidas).
+7. `feat(domain)`: value objects `Money`, `Sku`, `Email`, `Quantity`, `CustomerId`, `PaymentId` + testes (inclusive igualdade e entradas inválidas).
 8. `feat(domain)`: agregado `Order` + `OrderLine` + factory `Place` com as invariantes + testes.
 9. `feat(domain)`: `ConfirmPayment` e `Cancel`, máquina de estados, eventos de domínio, `OrderErrors` + testes de todas as transições (`[Theory]`).
 10. `test(arch)`: testes de arquitetura (NetArchTest) com todas as regras listadas acima.
