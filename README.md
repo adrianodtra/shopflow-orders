@@ -1,5 +1,7 @@
 # shopflow-orders
 
+[![ci](https://github.com/adrianodtra/shopflow-orders/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/adrianodtra/shopflow-orders/actions/workflows/ci.yml)
+
 Serviço de pedidos do **ShopFlow**, uma plataforma de pedidos com pagamento dividida em microsserviços. Cuida da criação, do ciclo de vida e da consulta dos pedidos.
 
 É também a referência de **Clean Architecture, DDD e CQRS** para os outros backends do ecossistema.
@@ -55,7 +57,7 @@ Os projetos de teste ainda estão vazios e são preenchidos junto com cada funci
 
 ## Qualidade
 
-Qualquer aviso do compilador ou dos analyzers quebra o build. Para conferir a formatação:
+Qualquer aviso do compilador ou dos analyzers quebra o build. O CI roda format, build e testes em cada PR. Para conferir a formatação antes do push:
 
 ```powershell
 dotnet format --verify-no-changes
