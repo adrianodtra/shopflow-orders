@@ -67,4 +67,6 @@ dotnet format --verify-no-changes
 
 - [Roadmap](docs/ROADMAP.md): marcos e o que entra em cada PR
 - [Convenções](docs/CONVENCOES.md): padrões e contratos comuns a todos os serviços
+- [Glossário](docs/GLOSSARIO.md): os termos do negócio e seus nomes no código
+- [ADRs](docs/adr/): decisões de arquitetura e seus motivos
 - [Uso de IA](docs/USO-DE-IA.md): o que a IA propôs, o que foi aceito ou recusado e onde ela errou

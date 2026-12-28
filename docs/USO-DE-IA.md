@@ -19,7 +19,7 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 3 | 2026-12-27 | Entregar o commit pronto para o dono fazer à mão (convenções, seção 6.1) | Alterado | O dono autorizou a IA a fazer o commit e pediu este registro | `51f2e9e` |
 | 4 | 2026-12-27 | Incluir `Email` no evento `OrderPlaced`, porque o contrato exige `customerEmail` | Pendente | Decidir até o M1 | |
 | 5 | 2026-12-27 | Guardar o `PaymentId` em `Order`, para a idempotência de `ConfirmPayment` | Pendente | Decidir até o M1 | |
-| 6 | 2026-12-27 | Usar `AwaitingPayment` no lugar de `Pending` nas convenções | Pendente | Vale para todos os repos | |
+| 6 | 2026-12-27 | Usar `AwaitingPayment` no lugar de `Pending` nas convenções | Aprovado | Decidido junto com o glossário; vale para todos os repos | `docs/GLOSSARIO.md` |
 | 7 | 2026-12-27 | Definir o que fazer se o pagamento for aprovado depois do cancelamento | Pendente | Decidir até o M6, junto com o payments | |
 | 8 | 2026-12-27 | Criar este registro em `docs/USO-DE-IA.md` | Aprovado | Pedido pelo dono, aceito como proposto | `344d48c` |
 | 9 | 2026-12-27 | A IA commita sempre, mas só depois da aprovação de cada commit | Aprovado | O dono escolheu essa opção; push, merge e tag continuam dele | `70a7651` |
@@ -38,7 +38,8 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 22 | 2026-12-27 | Fazer os ADRs e o glossário antes do SonarCloud | Aprovado | O dono escolheu essa ordem | issue #7 |
 | 23 | 2026-12-27 | ADR 0001: Clean Architecture, DDD e CQRS, com custos e limites | Aprovado | Aceito como proposto | `bf01de5` |
 | 24 | 2026-12-27 | ADR 0002: despachante próprio no lugar do MediatR | Aprovado | Aceito como proposto | `f442edd` |
-| 25 | 2026-12-27 | ADR 0003: CQRS sem event sourcing | Aprovado | Aceito como proposto | commit `docs(adr): registra CQRS sem event sourcing` |
+| 25 | 2026-12-27 | ADR 0003: CQRS sem event sourcing | Aprovado | Aceito como proposto | `68e6d30` |
+| 26 | 2026-12-27 | Glossário do contexto Ordering, com nomes a evitar | Aprovado | Aceito como proposto | commit `docs: adiciona glossário do contexto Ordering` |
 
 ## Erros da IA e como foram percebidos
 
