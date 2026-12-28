@@ -1,0 +1,36 @@
+# Uso de IA neste repositório
+
+Registro do que a IA (Claude Code) propôs ou fez aqui e do que o dono do repo decidiu.
+Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pendente.
+
+| Status | Significado |
+|---|---|
+| Aprovado | aceito como a IA propôs |
+| Alterado | aceito com mudança, ou regra mudada pelo dono |
+| Recusado | proposto e não aceito (com o motivo) |
+| Pendente | proposto, ainda sem decisão |
+
+## Decisões
+
+| # | Data | Proposta ou ação da IA | Status | Decisão e motivo | Evidência |
+|---|---|---|---|---|---|
+| 1 | 2026-12-27 | Tornar o repo público, por causa da branch protection e do SonarCloud | Aprovado | Autorizado pelo dono | repo público |
+| 2 | 2026-12-27 | `.gitignore`, `.editorconfig` e `global.json` | Aprovado | Commit autorizado pelo dono | `51f2e9e` |
+| 3 | 2026-12-27 | Entregar o commit pronto para o dono fazer à mão (convenções, seção 6.1) | Alterado | O dono autorizou a IA a fazer o commit e pediu este registro | `51f2e9e` |
+| 4 | 2026-12-27 | Incluir `Email` no evento `OrderPlaced`, porque o contrato exige `customerEmail` | Pendente | Decidir até o M1 | |
+| 5 | 2026-12-27 | Guardar o `PaymentId` em `Order`, para a idempotência de `ConfirmPayment` | Pendente | Decidir até o M1 | |
+| 6 | 2026-12-27 | Usar `AwaitingPayment` no lugar de `Pending` nas convenções | Pendente | Vale para todos os repos | |
+| 7 | 2026-12-27 | Definir o que fazer se o pagamento for aprovado depois do cancelamento | Pendente | Decidir até o M6, junto com o payments | |
+| 8 | 2026-12-27 | Criar este registro em `docs/USO-DE-IA.md` | Aprovado | Pedido pelo dono, aceito como proposto | `344d48c` |
+| 9 | 2026-12-27 | A IA commita sempre, mas só depois da aprovação de cada commit | Aprovado | O dono escolheu essa opção; push, merge e tag continuam dele | `70a7651` |
+| 10 | 2026-12-27 | `Directory.Build.props` com analyzers recomendados e qualquer aviso quebrando o build | Aprovado | Aceito como proposto | `84b9695` |
+| 11 | 2026-12-27 | Solução com 5 projetos em `src/` e as referências da regra de dependência | Aprovado | Aceito como proposto | `425c6bf` |
+| 12 | 2026-12-27 | 5 projetos de teste com xUnit v3, versões de pacote centralizadas e `nuget.config` no repo | Aprovado | Aceito como proposto, inclusive ignorar projeto sem teste por enquanto | `40b7949` |
+| 13 | 2026-12-27 | README inicial, com link para este registro | Aprovado | Aceito como proposto | commit `docs: adiciona README inicial` |
+
+## Erros da IA e como foram percebidos
+
+| Data | O que estava errado | Como foi percebido | Correção |
+|---|---|---|---|
+| 2026-12-27 | As regras de nome do `.editorconfig` não geravam aviso no build | Teste da própria IA com código errado de propósito | `IDE1006` ligado como `warning`, antes do commit `51f2e9e` |
+| 2026-12-27 | Os projetos de teste foram montados para o modo antigo (VSTest), que o xUnit v3 atual não aceita mais | `dotnet test` falhou na primeira execução | Microsoft.Testing.Platform ligado no `global.json` e dois pacotes removidos, antes do commit |

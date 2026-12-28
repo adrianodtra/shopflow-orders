@@ -1,0 +1,33 @@
+# build
+[Bb]in/
+[Oo]bj/
+artifacts/
+publish/
+
+# testes e cobertura
+TestResults/
+coverage/
+*.trx
+coverage*.xml
+
+# IDE
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+
+# SonarCloud
+.sonarqube/
+
+# config local, so o exemplo vai pro repo
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+.claude/settings.local.json
+
+# sistema
+.DS_Store
+Thumbs.db
+*.log

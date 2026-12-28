@@ -113,22 +113,24 @@ Variáveis de ambiente padrão: `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_SERVICE_NAM
 - **Milestones no GitHub** = os marcos do ROADMAP de cada repo. Labels: `feat`, `bug`, `tech-debt`, `docs`, `good first issue`.
 - **Releases** com tag SemVer (`v0.1.0`) ao fim de cada marco, com changelog gerado pelos commits.
 
-### 6.1 Quem commita é o dono do repo, sempre à mão
+### 6.1 A sessão commita, só com a aprovação do dono do repo
 
-A sessão do Claude Code **nunca** roda `git commit`, `git push`, `git merge`, `git tag`, `gh pr merge` nem `gh release create`. Ela escreve o código, roda os testes e entrega o commit pronto para copiar e colar.
+A sessão do Claude Code roda `git commit` **só depois que o dono aprova aquele commit**. Ela **nunca** roda `git push`, `git merge`, `git tag`, `gh pr merge` nem `gh release create`.
 
 **O ciclo, um commit por vez:**
 1. A sessão faz **só** a mudança daquele commit e roda build e testes.
-2. Ela para e entrega o bloco abaixo.
-3. Você revisa o diff, commita e responde "feito".
-4. Só então ela começa a próxima mudança. Assim o diff nunca mistura dois commits.
+2. Ela para e mostra o bloco abaixo.
+3. Você revisa o diff e aprova, pede mudança ou recusa.
+4. Com a aprovação, ela commita e registra a decisão em `docs/USO-DE-IA.md`.
+5. Só então ela começa a próxima mudança. Assim o diff nunca mistura dois commits.
 
-**O que a sessão entrega em cada parada:**
+**O que a sessão mostra em cada parada:**
 
 Arquivos deste commit:
 
-```powershell
-git add src/Orders.Domain/Common/Money.cs tests/Orders.Domain.UnitTests/MoneyTests.cs
+```text
+src/Orders.Domain/Common/Money.cs
+tests/Orders.Domain.UnitTests/MoneyTests.cs
 ```
 
 Mensagem:
@@ -137,9 +139,10 @@ Mensagem:
 feat(domain): adiciona value object Money com validação de moeda
 ```
 
-- O `git add` lista os arquivos um a um, nunca `git add .`.
-- A mensagem vem sozinha no bloco, em português, em Conventional Commits, com até 72 caracteres. Corpo só quando o motivo não for óbvio, com 1 ou 2 linhas.
-- Se build ou teste falhou, a sessão avisa e não entrega a mensagem.
+- O `git add` usa os arquivos um a um, nunca `git add .`.
+- A mensagem é em português, em Conventional Commits, com até 72 caracteres no título. Corpo só quando o motivo não for óbvio, com 1 ou 2 linhas.
+- Commit feito pela sessão leva a linha `Co-Authored-By` do Claude.
+- Se build ou teste falhou, a sessão avisa e não pede aprovação.
 - No último commit do PR, ela entrega também o `git push` e o título e a descrição do PR.
 - Issues, branches e a abertura do PR a sessão pode fazer com `git switch -c` e `gh`. O PR só depois do seu push. O merge e a tag da release são seus.
 

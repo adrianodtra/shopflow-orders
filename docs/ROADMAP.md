@@ -226,4 +226,4 @@ Cada item é **uma issue e um PR**, com 3 a 8 commits em média.
 
 ## Como começar a sessão do Claude Code neste repo
 
-> "Leia `docs/ROADMAP.md` e `docs/CONVENCOES.md` (principalmente a seção 8). Vamos fazer o M0, um PR por vez: crie a issue com `gh issue create`, trabalhe numa branch com o número dela, divida o PR em commits pequenos. Respeite a linguagem ubíqua do glossário nos nomes. Eu reviso antes de cada merge. Eu faço todos os commits: pare a cada um, me passe o `git add` e a mensagem prontos e espere eu dizer 'feito'. Comentários no código curtos e simples, no máximo 2 a 3 linhas."
+> "Leia `docs/ROADMAP.md` e `docs/CONVENCOES.md` (principalmente a seção 8). Vamos fazer o M0, um PR por vez: crie a issue com `gh issue create`, trabalhe numa branch com o número dela, divida o PR em commits pequenos. Respeite a linguagem ubíqua do glossário nos nomes. Eu reviso antes de cada merge. Pare a cada commit, me mostre os arquivos e a mensagem e só commite depois que eu aprovar. Push e merge são meus. Comentários no código curtos e simples, no máximo 2 a 3 linhas."

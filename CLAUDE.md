@@ -2,14 +2,16 @@
 
 Leia `docs/ROADMAP.md` (o plano) e `docs/CONVENCOES.md` (padrões) antes de começar.
 
-## Commits: quem faz sou eu, à mão
+## Commits: você faz, só depois da minha aprovação
 
-- Nunca rode `git commit`, `git push`, `git merge`, `git tag`, `gh pr merge` ou `gh release create`, nem se parecer mais prático.
-- Trabalhe em **um commit por vez**: faça só aquela mudança, rode build e testes, pare e espere eu responder "feito". Não adiante o próximo.
-- Em cada parada, me entregue dois blocos separados para copiar:
-  1. o `git add` com os arquivos daquele commit, um a um (nunca `git add .`);
-  2. a mensagem sozinha, em português, em Conventional Commits, com até 72 caracteres.
-- Se build ou teste falhou, avise e não entregue a mensagem.
+- Rode `git commit` só depois que eu aprovar aquele commit. A aprovação vale só para ele.
+- Nunca rode `git push`, `git merge`, `git tag`, `gh pr merge` ou `gh release create`, nem se parecer mais prático.
+- Trabalhe em **um commit por vez**: faça só aquela mudança, rode build e testes, pare e espere eu aprovar. Não adiante o próximo.
+- Em cada parada, me mostre:
+  1. os arquivos daquele commit, um a um (nunca use `git add .`);
+  2. a mensagem, em português, em Conventional Commits, com até 72 caracteres no título.
+- Se build ou teste falhou, avise e não peça aprovação.
+- Registre em `docs/USO-DE-IA.md` o que eu aprovei, alterei ou recusei, com o motivo, e os erros da IA.
 - No último commit do PR, entregue também o `git push` e o título e a descrição do PR. Abra o PR só depois que eu disser que dei push. O merge é meu.
 
 ## Comentários no código
