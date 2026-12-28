@@ -1,0 +1,2 @@
+# bash nao roda com fim de linha do windows
+*.sh text eol=lf
