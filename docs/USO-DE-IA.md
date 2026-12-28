@@ -28,7 +28,8 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 12 | 2026-12-27 | 5 projetos de teste com xUnit v3, versões de pacote centralizadas e `nuget.config` no repo | Aprovado | Aceito como proposto, inclusive ignorar projeto sem teste por enquanto | `40b7949` |
 | 13 | 2026-12-27 | README inicial, com link para este registro | Aprovado | Aceito como proposto | `626311c` |
 | 14 | 2026-12-27 | Deixar o `git push` com o dono, como diz a regra | Alterado | O dono autorizou a IA a fazer o push deste PR; a regra não mudou e o merge foi do dono | PR #2 |
-| 15 | 2026-12-27 | Workflow do GitHub Actions com format, build e testes | Aprovado | Aceito como proposto | commit `ci: adiciona workflow com build, format e testes` |
+| 15 | 2026-12-27 | Workflow do GitHub Actions com format, build e testes | Aprovado | Aceito como proposto | `93f3392` |
+| 16 | 2026-12-27 | Badge do CI no README, com push e abertura do PR pela IA | Aprovado | O dono escolheu a opção com push, só para este PR | commit `docs: adiciona badge do CI no README` |
 
 ## Erros da IA e como foram percebidos
 
