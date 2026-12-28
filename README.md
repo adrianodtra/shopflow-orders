@@ -1,6 +1,7 @@
 # shopflow-orders
 
 [![ci](https://github.com/adrianodtra/shopflow-orders/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/adrianodtra/shopflow-orders/actions/workflows/ci.yml)
+[![quality gate](https://sonarcloud.io/api/project_badges/measure?project=adrianodtra_shopflow-orders&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=adrianodtra_shopflow-orders)
 
 Serviço de pedidos do **ShopFlow**, uma plataforma de pedidos com pagamento dividida em microsserviços. Cuida da criação, do ciclo de vida e da consulta dos pedidos.
 

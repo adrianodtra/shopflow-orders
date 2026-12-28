@@ -63,8 +63,10 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 47 | 2026-12-27 | `ConfirmPayment` com o evento `OrderPaid`; a recusa de pedido cancelado fica para o commit do `Cancel` | Aprovado | Aceito como proposto | `3b6dce5` |
 | 48 | 2026-12-27 | `Cancel` com motivo e o evento `OrderCancelled`, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | `a1024e7` |
 | 49 | 2026-12-27 | Testes de arquitetura em duas partes: camadas e setters agora, regras de handlers no M2, mais a regra do Shared Kernel | Aprovado | Aceito como proposto; teste sobre handlers que não existem não provaria nada | issue #19 |
-| 50 | 2026-12-27 | Testes de camadas e de setters com `NetArchTest.Rules`, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | commit `test(arch): adiciona testes de camadas e de setters` |
-| 51 | 2026-12-28 | Convenções iguais às do platform (`currency`, filas, retry) e push da IA só a pedido, com push e abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | commit `docs: alinha as convenções com o platform` |
+| 50 | 2026-12-27 | Testes de camadas e de setters com `NetArchTest.Rules`, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | `088709e` |
+| 51 | 2026-12-28 | Convenções iguais às do platform (`currency`, filas, retry) e push da IA só a pedido, com push e abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | `89e6827` |
+| 52 | 2026-12-28 | Fazer a análise do SonarCloud pelo CI, e não pela automática, para medir a cobertura | Aprovado | O dono criou a conta e salvou o token direto no GitHub | issue #22 |
+| 53 | 2026-12-28 | Job `sonar` no CI com cobertura pelo Coverlet, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | commit `ci: adiciona análise do SonarCloud com cobertura` |
 
 ## Erros da IA e como foram percebidos
 

@@ -35,3 +35,44 @@ jobs:
 
       - name: Test
         run: dotnet test --no-build --configuration Release
+
+  sonar:
+    # pr de fork nao recebe o token, entao nem tenta
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      # o sonar usa o historico pra saber o que eh codigo novo
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet tool restore && dotnet restore
+
+      - name: Begin analysis
+        run: >
+          dotnet sonarscanner begin
+          /o:adrianodtra
+          /k:adrianodtra_shopflow-orders
+          /d:sonar.token="$SONAR_TOKEN"
+          /d:sonar.cs.opencover.reportsPaths="TestResults/coverage.opencover*.xml"
+          /d:sonar.qualitygate.wait=true
+
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+
+      - name: Test with coverage
+        run: >
+          dotnet test --no-build --configuration Release
+          --results-directory TestResults
+          --coverlet --coverlet-output-format opencover
+
+      - name: End analysis
+        run: dotnet sonarscanner end /d:sonar.token="$SONAR_TOKEN"
