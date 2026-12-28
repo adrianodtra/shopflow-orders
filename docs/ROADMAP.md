@@ -53,8 +53,7 @@ shopflow-orders/
 │   │   ├── Abstractions/
 │   │   │   ├── Messaging/              # ICommand, IQuery, ICommandHandler, IQueryHandler, IDispatcher
 │   │   │   ├── Behaviors/              # Logging, Validation, UnitOfWork (só commands), Metrics
-│   │   │   ├── Data/                   # IUnitOfWork, ISqlConnectionFactory
-│   │   │   └── Clock/                  # IDateTimeProvider
+│   │   │   └── Data/                   # IUnitOfWork, ISqlConnectionFactory
 │   │   └── Orders/
 │   │       ├── PlaceOrder/             # PlaceOrderCommand + Handler + Validator
 │   │       ├── CancelOrder/
@@ -106,15 +105,15 @@ shopflow-orders/
 
 **Agregado `Order`**
 - Raiz `Order`: `OrderId`, `CustomerId`, `Email`, `OrderLine`s, `Total` (`Money`, calculado), `Status`, `PlacedAt`, `PaymentId` (vazio até pagar), `PaidAt`, `CancelledAt`, `CancellationReason`.
-- **Factory:** `Order.Place(customerId, email, lines, clock) : Result<Order>`. Valida as invariantes e levanta `OrderPlaced`.
+- **Factory:** `Order.Place(customerId, email, lines, clock) : Result<Order>`. O `clock` é o `TimeProvider` do .NET. Valida as invariantes e levanta `OrderPlaced`.
 - **Comportamentos:** `ConfirmPayment(paymentId, clock)`, `Cancel(reason, clock)`, cada um retornando `Result` e levantando o evento correspondente.
-- **Invariantes:** ao menos 1 linha; SKU não repete (as quantidades se somam); quantidade entre 1 e 100; todas as linhas na mesma moeda; total = soma das linhas; as linhas não mudam depois de colocado.
+- **Invariantes:** ao menos 1 linha; SKU não repete (as quantidades se somam, e preços diferentes são recusados); quantidade entre 1 e 100; todas as linhas na mesma moeda; total = soma das linhas; as linhas não mudam depois de colocado.
 - **Máquina de estados:** `AwaitingPayment → Paid`, `AwaitingPayment → Cancelled`. Qualquer outra transição retorna `OrderErrors.InvalidTransition` (sem exceção).
 - **Idempotência no domínio:** `ConfirmPayment` num pedido já pago com o mesmo `paymentId` é um *no-op* de sucesso; com outro `paymentId`, retorna erro.
 - **Value Objects:** `Money` (centavos `long` + `Currency`; soma de moedas diferentes é um erro), `Sku`, `Email`, `Quantity`, `CustomerId`, `PaymentId`.
 
 **Eventos de domínio vs. de integração**
-- O domínio levanta `OrderPlaced(OrderId, CustomerId, Email, IReadOnlyList<OrderLine>, Money)`.
+- O domínio levanta `OrderPlaced(OrderId, CustomerId, Email, IReadOnlyList<OrderLine>, Money, PlacedAt)`.
 - `OrderPlacedDomainEventHandler` (Application) faz duas coisas **na mesma transação**:
   1. atualiza o read model `order_summaries`;
   2. traduz para `OrderCreatedIntegrationEvent` v1 (contrato das convenções) e grava no Outbox.

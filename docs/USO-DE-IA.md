@@ -54,7 +54,11 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 38 | 2026-12-27 | `Quantity` com o limite de 100 valendo também para a soma, e `Money.MultiplyBy` | Aprovado | Aceito como proposto | `af015ae` |
 | 39 | 2026-12-27 | `Sku` em maiúsculas, recusando espaço em volta em vez de remover | Aprovado | Aceito como proposto | `12e667d` |
 | 40 | 2026-12-27 | `Email` com validação simples, recusando também caractere de controle | Aprovado | Aceito como proposto | `a9a8e2a` |
-| 41 | 2026-12-27 | `CustomerId` e `PaymentId` como `struct`, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | commit `feat(domain): adiciona CustomerId e PaymentId` |
+| 41 | 2026-12-27 | `CustomerId` e `PaymentId` como `struct`, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | `51019b0` |
+| 42 | 2026-12-27 | Regras do `Order` em aberto no roadmap: `TimeProvider` como relógio, recusar SKU repetido com preços diferentes e `PlacedAt` no evento | Aprovado | Aceitas como propostas | issue #15 |
+| 43 | 2026-12-27 | `OrderLine` imutável, com subtotal calculado e junção de linhas do mesmo SKU | Aprovado | Aceito como proposto | `019a505` |
+| 44 | 2026-12-27 | `Order.Place` com as invariantes e o evento `OrderPlaced`, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | commit `feat(domain): adiciona Order.Place com as invariantes` |
+| 45 | 2026-12-27 | Definir de onde vem o preço do item, já que o serviço não tem catálogo e aceita o de quem chama | Pendente | Decidir até o M2 | |
 
 ## Erros da IA e como foram percebidos
 
