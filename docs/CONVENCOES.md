@@ -40,8 +40,20 @@ Cliente ──POST /orders──▶ Orders (Postgres)
 - **Routing key:** `<serviço>.<entidade>.<evento>`, em minúsculas.
 - **Fila por consumidor:** `<serviço-consumidor>.<propósito>`, por exemplo `payments.order-created`.
 - **Dead letter:** cada fila tem a sua DLQ, `<fila>.dlq`, via exchange `shopflow.dlx`.
-- **Retry:** 3 tentativas com backoff exponencial (1s, 5s, 30s). Depois disso a mensagem vai para a DLQ.
+- **Retry:** se falhar, tenta de novo após 1s, 5s e 30s. Depois da terceira nova tentativa, a mensagem vai para a DLQ.
 - **Entrega:** at-least-once. **Todo consumidor precisa ser idempotente** e deduplicar por `eventId`.
+
+### Filas
+
+| Fila | Recebe |
+|---|---|
+| `payments.order-created` | `orders.order.created` |
+| `orders.payment-result` | `payments.payment.approved`, `payments.payment.failed` |
+| `notifications.order-timeline` | `orders.order.*`, `payments.payment.*` |
+
+- As filas, DLQs e filas de espera estão em `shopflow-platform/compose/rabbitmq/definitions.json`. Se o serviço também declarar a fila, os argumentos precisam ser iguais, senão o RabbitMQ recusa.
+- **Como tentar de novo:** o consumidor publica a mensagem em `<fila>.retry.1s` (depois `.5s` e `.30s`) e confirma a original. Ela volta sozinha para a fila quando o tempo acaba.
+- A mensagem que volta traz o nome da fila como routing key. Para saber qual é o evento, use o `eventType` do envelope.
 
 ### Envelope (igual para todos os eventos)
 
@@ -68,7 +80,7 @@ Cliente ──POST /orders──▶ Orders (Postgres)
 | `orders.order.paid` | orders | `orderId`, `paymentId`, `paidAt` |
 | `orders.order.cancelled` | orders | `orderId`, `reason` (`payment_failed` \| `customer_request`) |
 | `payments.payment.approved` | payments | `paymentId`, `orderId`, `amountCents`, `currency`, `approvedAt` |
-| `payments.payment.failed` | payments | `paymentId`, `orderId`, `amountCents`, `reason`, `failedAt` |
+| `payments.payment.failed` | payments | `paymentId`, `orderId`, `amountCents`, `currency`, `reason`, `failedAt` |
 
 Os JSON Schemas oficiais ficam em `shopflow-platform/contracts/events/`, e o AsyncAPI em `shopflow-platform/contracts/asyncapi.yaml`.
 **Mudança incompatível = nova `version`**, e o produtor publica as duas versões até todos os consumidores migrarem.
@@ -115,7 +127,7 @@ Variáveis de ambiente padrão: `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_SERVICE_NAM
 
 ### 6.1 A sessão commita, só com a aprovação do dono do repo
 
-A sessão do Claude Code roda `git commit` **só depois que o dono aprova aquele commit**. Ela **nunca** roda `git push`, `git merge`, `git tag`, `gh pr merge` nem `gh release create`.
+A sessão do Claude Code roda `git commit` **só depois que o dono aprova aquele commit**, e `git push` **só quando ele pede**. Ela **nunca** roda `git merge`, `git tag`, `gh pr merge` nem `gh release create`.
 
 **O ciclo, um commit por vez:**
 1. A sessão faz **só** a mudança daquele commit e roda build e testes.
@@ -143,8 +155,8 @@ feat(domain): adiciona value object Money com validação de moeda
 - A mensagem é em português, em Conventional Commits, com até 72 caracteres no título. Corpo só quando o motivo não for óbvio, com 1 ou 2 linhas.
 - Commit feito pela sessão leva a linha `Co-Authored-By` do Claude.
 - Se build ou teste falhou, a sessão avisa e não pede aprovação.
-- No último commit do PR, ela entrega também o `git push` e o título e a descrição do PR.
-- Issues, branches e a abertura do PR a sessão pode fazer com `git switch -c` e `gh`. O PR só depois do seu push. O merge e a tag da release são seus.
+- No último commit do PR, ela mostra também o título e a descrição, e pergunta se pode dar push e abrir o PR. O pedido vale só para aquele PR.
+- Issues e branches a sessão pode criar sozinha. O merge e a tag da release são seus.
 
 ## 7. Documentação em cada repo
 
