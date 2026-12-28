@@ -85,6 +85,7 @@ shopflow-orders/
 ```
 
 **Testes de arquitetura obrigatórios** (NetArchTest):
+- SharedKernel não referencia nenhum outro projeto;
 - Domain não referencia Application, Infrastructure, Api, EF Core ou Dapper;
 - Application não referencia Infrastructure, Api ou EF Core;
 - todo `ICommandHandler`/`IQueryHandler` é `sealed` e `internal`; nomes terminam em `CommandHandler` / `QueryHandler`;
@@ -164,15 +165,15 @@ Cada item é **uma issue e um PR**, com 3 a 8 commits em média.
 7. `feat(domain)`: value objects `Money`, `Sku`, `Email`, `Quantity`, `CustomerId`, `PaymentId` + testes (inclusive igualdade e entradas inválidas).
 8. `feat(domain)`: agregado `Order` + `OrderLine` + factory `Place` com as invariantes + testes.
 9. `feat(domain)`: `ConfirmPayment` e `Cancel`, máquina de estados, eventos de domínio, `OrderErrors` + testes de todas as transições (`[Theory]`).
-10. `test(arch)`: testes de arquitetura (NetArchTest) com todas as regras listadas acima.
+10. `test(arch)`: testes de arquitetura (NetArchTest) com as regras de camadas e de setters listadas acima. As de handlers entram no M2, quando houver o que verificar.
 11. `refactor`: rodada de Clean Code no domínio guiada pelo SonarCloud; registre no PR o que mudou e por quê.
 → **Release v0.1.0** (domínio completo, sem banco)
 
 ### M2 — Application: despachante e CQRS (≈ 6 PRs)
 12. `feat(app)`: `ICommand`/`IQuery`/handlers/`IDispatcher` + registro automático por *assembly scanning* + testes.
 13. `feat(app)`: pipeline behaviors (decorators): `LoggingBehavior`, `ValidationBehavior` (FluentValidation → `Result` de validação), `UnitOfWorkBehavior` (só para commands) + testes.
-14. `feat(app)`: `PlaceOrder` e `CancelOrder` (command + handler + validator) com repositório e UoW mockados (NSubstitute) + testes.
-15. `feat(app)`: queries `GetOrderById` e `ListCustomerOrders` com `ISqlConnectionFactory` (por enquanto contra um fake) + DTOs.
+14. `feat(app)`: `PlaceOrder` e `CancelOrder` (command + handler + validator) com repositório e UoW mockados (NSubstitute) + testes. Inclui o teste de arquitetura dos handlers (`sealed`, `internal` e nome).
+15. `feat(app)`: queries `GetOrderById` e `ListCustomerOrders` com `ISqlConnectionFactory` (por enquanto contra um fake) + DTOs. Inclui o teste de arquitetura que impede query handler de depender de `IOrderRepository`.
 16. `feat(api)`: endpoints, OpenAPI, `Result` → Problem Details, middleware de correlation ID.
 17. `test(api)`: testes funcionais com `WebApplicationFactory` (status codes, validação, 404, 409, 422).
 
