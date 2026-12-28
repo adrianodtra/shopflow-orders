@@ -29,7 +29,7 @@ Cliente ──POST /orders──▶ Orders (Postgres)
                Payments   Notifications   (futuros)
                    │ PaymentApproved / PaymentFailed (via Outbox)
                    ▼
-                RabbitMQ ──▶ Orders (Pending → Paid | Cancelled)
+                RabbitMQ ──▶ Orders (AwaitingPayment → Paid | Cancelled)
                          └─▶ Notifications (linha do tempo + e-mail)
 ```
 

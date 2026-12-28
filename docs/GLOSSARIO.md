@@ -10,6 +10,7 @@ Os termos do negócio e seus nomes no código. O código usa **exatamente** este
 | Linha do pedido | `OrderLine` | Um SKU, a quantidade e o preço unitário congelado no momento do pedido. Não muda depois |
 | Total | `Total` | Soma das linhas. Sempre calculado, nunca informado de fora |
 | Cliente | `CustomerId` | Quem colocou o pedido. Aqui só guardamos a identificação; o cadastro não é deste serviço |
+| Pagamento | `PaymentId` | Qual cobrança do Payments pagou o pedido. Aqui só guardamos a identificação, para reconhecer uma confirmação repetida |
 
 ## Valores
 

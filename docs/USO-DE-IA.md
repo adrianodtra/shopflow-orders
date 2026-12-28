@@ -17,8 +17,8 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 1 | 2026-12-27 | Tornar o repo público, por causa da branch protection e do SonarCloud | Aprovado | Autorizado pelo dono | repo público |
 | 2 | 2026-12-27 | `.gitignore`, `.editorconfig` e `global.json` | Aprovado | Commit autorizado pelo dono | `51f2e9e` |
 | 3 | 2026-12-27 | Entregar o commit pronto para o dono fazer à mão (convenções, seção 6.1) | Alterado | O dono autorizou a IA a fazer o commit e pediu este registro | `51f2e9e` |
-| 4 | 2026-12-27 | Incluir `Email` no evento `OrderPlaced`, porque o contrato exige `customerEmail` | Pendente | Decidir até o M1 | |
-| 5 | 2026-12-27 | Guardar o `PaymentId` em `Order`, para a idempotência de `ConfirmPayment` | Pendente | Decidir até o M1 | |
+| 4 | 2026-12-27 | Incluir `Email` no evento `OrderPlaced`, porque o contrato exige `customerEmail` | Aprovado | Aceito como proposto | commit `docs: alinha evento, PaymentId e status com os contratos` |
+| 5 | 2026-12-27 | Guardar o `PaymentId` em `Order`, para a idempotência de `ConfirmPayment` | Aprovado | Aceito como proposto | commit `docs: alinha evento, PaymentId e status com os contratos` |
 | 6 | 2026-12-27 | Usar `AwaitingPayment` no lugar de `Pending` nas convenções | Aprovado | Decidido junto com o glossário; vale para todos os repos | `docs/GLOSSARIO.md` |
 | 7 | 2026-12-27 | Definir o que fazer se o pagamento for aprovado depois do cancelamento | Pendente | Decidir até o M6, junto com o payments | |
 | 8 | 2026-12-27 | Criar este registro em `docs/USO-DE-IA.md` | Aprovado | Pedido pelo dono, aceito como proposto | `344d48c` |
@@ -39,7 +39,8 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 23 | 2026-12-27 | ADR 0001: Clean Architecture, DDD e CQRS, com custos e limites | Aprovado | Aceito como proposto | `bf01de5` |
 | 24 | 2026-12-27 | ADR 0002: despachante próprio no lugar do MediatR | Aprovado | Aceito como proposto | `f442edd` |
 | 25 | 2026-12-27 | ADR 0003: CQRS sem event sourcing | Aprovado | Aceito como proposto | `68e6d30` |
-| 26 | 2026-12-27 | Glossário do contexto Ordering, com nomes a evitar | Aprovado | Aceito como proposto | commit `docs: adiciona glossário do contexto Ordering` |
+| 26 | 2026-12-27 | Glossário do contexto Ordering, com nomes a evitar | Aprovado | Aceito como proposto | `048f50c` |
+| 27 | 2026-12-27 | Push e abertura do PR dos ADRs pela IA | Aprovado | O dono escolheu a opção com push, só para este PR | branch `docs/7-adrs-e-glossario` |
 
 ## Erros da IA e como foram percebidos
 
