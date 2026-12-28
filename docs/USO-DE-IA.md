@@ -61,7 +61,9 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 45 | 2026-12-27 | Definir de onde vem o preço do item, já que o serviço não tem catálogo e aceita o de quem chama | Pendente | Decidir até o M2 | |
 | 46 | 2026-12-27 | Regras de pagar e cancelar: erros `AlreadyPaid` e `AlreadyCancelled` no lugar de `InvalidTransition`, e repetir a mesma ação é sucesso | Aprovado | Aceitas como propostas; resolve a contradição entre roadmap e convenções | issue #17 |
 | 47 | 2026-12-27 | `ConfirmPayment` com o evento `OrderPaid`; a recusa de pedido cancelado fica para o commit do `Cancel` | Aprovado | Aceito como proposto | `3b6dce5` |
-| 48 | 2026-12-27 | `Cancel` com motivo e o evento `OrderCancelled`, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | commit `feat(domain): adiciona Cancel ao pedido` |
+| 48 | 2026-12-27 | `Cancel` com motivo e o evento `OrderCancelled`, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | `a1024e7` |
+| 49 | 2026-12-27 | Testes de arquitetura em duas partes: camadas e setters agora, regras de handlers no M2, mais a regra do Shared Kernel | Aprovado | Aceito como proposto; teste sobre handlers que não existem não provaria nada | issue #19 |
+| 50 | 2026-12-27 | Testes de camadas e de setters com `NetArchTest.Rules`, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | commit `test(arch): adiciona testes de camadas e de setters` |
 
 ## Erros da IA e como foram percebidos
 
