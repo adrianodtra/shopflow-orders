@@ -29,7 +29,12 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 13 | 2026-12-27 | README inicial, com link para este registro | Aprovado | Aceito como proposto | `626311c` |
 | 14 | 2026-12-27 | Deixar o `git push` com o dono, como diz a regra | Alterado | O dono autorizou a IA a fazer o push deste PR; a regra não mudou e o merge foi do dono | PR #2 |
 | 15 | 2026-12-27 | Workflow do GitHub Actions com format, build e testes | Aprovado | Aceito como proposto | `93f3392` |
-| 16 | 2026-12-27 | Badge do CI no README, com push e abertura do PR pela IA | Aprovado | O dono escolheu a opção com push, só para este PR | commit `docs: adiciona badge do CI no README` |
+| 16 | 2026-12-27 | Badge do CI no README, com push e abertura do PR pela IA | Aprovado | O dono escolheu a opção com push, só para este PR | `9e543c6` |
+| 17 | 2026-12-27 | Auto-fix do app no PR do CI, para avisar de falhas | Aprovado | A IA avisa e prepara a correção; commit e push seguem pedindo aprovação | PR #4 |
+| 18 | 2026-12-27 | Proteger a `main`: só por PR, com o check `build` verde e sem force push | Aprovado | Aceito como proposto | regra `protege main` no GitHub |
+| 19 | 2026-12-27 | Fazer os templates antes do SonarCloud | Aprovado | O dono escolheu essa ordem; o SonarCloud depende da conta e do token dele | issue #5 |
+| 20 | 2026-12-27 | Template de PR com checklist geral, de DDD e de Clean Code | Aprovado | Aceito como proposto | `bf292fa` |
+| 21 | 2026-12-27 | Templates de issue, labels e milestones, com push e abertura do PR pela IA | Aprovado | O dono escolheu fazer tudo, só para este PR | commit `chore: adiciona templates de issue` |
 
 ## Erros da IA e como foram percebidos
 
