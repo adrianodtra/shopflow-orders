@@ -101,15 +101,15 @@ shopflow-orders/
 | Linha do pedido | `OrderLine` | Um SKU, a quantidade e o preço unitário congelado no momento do pedido |
 | Aguardando pagamento | `OrderStatus.AwaitingPayment` | Estado inicial |
 | Confirmar pagamento | `Order.ConfirmPayment` | Payments aprovou; o pedido fica pago |
-| Cancelar | `Order.Cancel(reason)` | Pelo cliente (só antes de pago) ou por pagamento recusado |
+| Cancelar | `Order.Cancel(reason, clock)` | Pelo cliente (só antes de pago) ou por pagamento recusado |
 
 **Agregado `Order`**
 - Raiz `Order`: `OrderId`, `CustomerId`, `Email`, `OrderLine`s, `Total` (`Money`, calculado), `Status`, `PlacedAt`, `PaymentId` (vazio até pagar), `PaidAt`, `CancelledAt`, `CancellationReason`.
 - **Factory:** `Order.Place(customerId, email, lines, clock) : Result<Order>`. O `clock` é o `TimeProvider` do .NET. Valida as invariantes e levanta `OrderPlaced`.
 - **Comportamentos:** `ConfirmPayment(paymentId, clock)`, `Cancel(reason, clock)`, cada um retornando `Result` e levantando o evento correspondente.
 - **Invariantes:** ao menos 1 linha; SKU não repete (as quantidades se somam, e preços diferentes são recusados); quantidade entre 1 e 100; todas as linhas na mesma moeda; total = soma das linhas; as linhas não mudam depois de colocado.
-- **Máquina de estados:** `AwaitingPayment → Paid`, `AwaitingPayment → Cancelled`. Qualquer outra transição retorna `OrderErrors.InvalidTransition` (sem exceção).
-- **Idempotência no domínio:** `ConfirmPayment` num pedido já pago com o mesmo `paymentId` é um *no-op* de sucesso; com outro `paymentId`, retorna erro.
+- **Máquina de estados:** `AwaitingPayment → Paid`, `AwaitingPayment → Cancelled`. Pago e cancelado são finais: mexer num pedido pago retorna `OrderErrors.AlreadyPaid`, e confirmar um cancelado retorna `OrderErrors.AlreadyCancelled` (sem exceção).
+- **Idempotência no domínio:** `ConfirmPayment` num pedido já pago com o mesmo `paymentId` é um *no-op* de sucesso; com outro `paymentId`, retorna erro. Cancelar de novo também é um *no-op*, e vale o primeiro motivo.
 - **Value Objects:** `Money` (centavos `long` + `Currency`; soma de moedas diferentes é um erro), `Sku`, `Email`, `Quantity`, `CustomerId`, `PaymentId`.
 
 **Eventos de domínio vs. de integração**

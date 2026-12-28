@@ -15,4 +15,8 @@ public static class OrderErrors
     public static readonly Error AlreadyPaid = Error.Conflict(
         "Order.AlreadyPaid",
         "O pedido já está pago.");
+
+    public static readonly Error AlreadyCancelled = Error.Conflict(
+        "Order.AlreadyCancelled",
+        "O pedido já foi cancelado.");
 }

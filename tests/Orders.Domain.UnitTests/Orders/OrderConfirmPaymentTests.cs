@@ -61,4 +61,18 @@ public class OrderConfirmPaymentTests
         _order.Status.ShouldBe(OrderStatus.AwaitingPayment);
         _order.DomainEvents.ShouldBeEmpty();
     }
+
+    [Fact]
+    public void ConfirmPayment_WhenCancelled_ReturnsAlreadyCancelledErrorAndStaysCancelled()
+    {
+        _order.Cancel(CancellationReason.CustomerRequest, Clock);
+        _order.ClearDomainEvents();
+
+        _order.ConfirmPayment(_payment, LaterClock).Error.ShouldBe(OrderErrors.AlreadyCancelled);
+
+        _order.Status.ShouldBe(OrderStatus.Cancelled);
+        _order.PaymentId.ShouldBeNull();
+        _order.PaidAt.ShouldBeNull();
+        _order.DomainEvents.ShouldBeEmpty();
+    }
 }

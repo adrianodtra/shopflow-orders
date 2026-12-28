@@ -60,7 +60,8 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 44 | 2026-12-27 | `Order.Place` com as invariantes e o evento `OrderPlaced`, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | `7e485f9` |
 | 45 | 2026-12-27 | Definir de onde vem o preço do item, já que o serviço não tem catálogo e aceita o de quem chama | Pendente | Decidir até o M2 | |
 | 46 | 2026-12-27 | Regras de pagar e cancelar: erros `AlreadyPaid` e `AlreadyCancelled` no lugar de `InvalidTransition`, e repetir a mesma ação é sucesso | Aprovado | Aceitas como propostas; resolve a contradição entre roadmap e convenções | issue #17 |
-| 47 | 2026-12-27 | `ConfirmPayment` com o evento `OrderPaid`; a recusa de pedido cancelado fica para o commit do `Cancel` | Aprovado | Aceito como proposto | commit `feat(domain): adiciona ConfirmPayment ao pedido` |
+| 47 | 2026-12-27 | `ConfirmPayment` com o evento `OrderPaid`; a recusa de pedido cancelado fica para o commit do `Cancel` | Aprovado | Aceito como proposto | `3b6dce5` |
+| 48 | 2026-12-27 | `Cancel` com motivo e o evento `OrderCancelled`, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | commit `feat(domain): adiciona Cancel ao pedido` |
 
 ## Erros da IA e como foram percebidos
 

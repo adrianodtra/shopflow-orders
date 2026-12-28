@@ -41,6 +41,10 @@ public sealed class Order : AggregateRoot<OrderId>
 
     public DateTimeOffset? PaidAt { get; private set; }
 
+    public DateTimeOffset? CancelledAt { get; private set; }
+
+    public CancellationReason? CancellationReason { get; private set; }
+
     public static Result<Order> Place(
         CustomerId customerId,
         Email email,
@@ -90,6 +94,11 @@ public sealed class Order : AggregateRoot<OrderId>
             return PaymentIdErrors.Empty;
         }
 
+        if (Status == OrderStatus.Cancelled)
+        {
+            return OrderErrors.AlreadyCancelled;
+        }
+
         // a fila pode entregar a mesma aprovacao duas vezes
         if (Status == OrderStatus.Paid)
         {
@@ -101,6 +110,35 @@ public sealed class Order : AggregateRoot<OrderId>
         PaymentId = paymentId;
         PaidAt = paidAt;
         RaiseDomainEvent(new OrderPaid(Id, paymentId, paidAt));
+
+        return Result.Success();
+    }
+
+    public Result Cancel(CancellationReason reason, TimeProvider clock)
+    {
+        ArgumentNullException.ThrowIfNull(clock);
+
+        if (!Enum.IsDefined(reason))
+        {
+            throw new ArgumentOutOfRangeException(nameof(reason), reason, "Motivo de cancelamento desconhecido.");
+        }
+
+        if (Status == OrderStatus.Paid)
+        {
+            return OrderErrors.AlreadyPaid;
+        }
+
+        // cliente e pagamento recusado podem cancelar quase juntos, vale o primeiro
+        if (Status == OrderStatus.Cancelled)
+        {
+            return Result.Success();
+        }
+
+        var cancelledAt = clock.GetUtcNow();
+        Status = OrderStatus.Cancelled;
+        CancellationReason = reason;
+        CancelledAt = cancelledAt;
+        RaiseDomainEvent(new OrderCancelled(Id, reason, cancelledAt));
 
         return Result.Success();
     }
