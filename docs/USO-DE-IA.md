@@ -36,7 +36,8 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 20 | 2026-12-27 | Template de PR com checklist geral, de DDD e de Clean Code | Aprovado | Aceito como proposto | `bf292fa` |
 | 21 | 2026-12-27 | Templates de issue, labels e milestones, com push e abertura do PR pela IA | Aprovado | O dono escolheu fazer tudo, só para este PR | `38eb4f8` |
 | 22 | 2026-12-27 | Fazer os ADRs e o glossário antes do SonarCloud | Aprovado | O dono escolheu essa ordem | issue #7 |
-| 23 | 2026-12-27 | ADR 0001: Clean Architecture, DDD e CQRS, com custos e limites | Aprovado | Aceito como proposto | commit `docs(adr): registra uso de Clean Architecture, DDD e CQRS` |
+| 23 | 2026-12-27 | ADR 0001: Clean Architecture, DDD e CQRS, com custos e limites | Aprovado | Aceito como proposto | `bf01de5` |
+| 24 | 2026-12-27 | ADR 0002: despachante próprio no lugar do MediatR | Aprovado | Aceito como proposto | commit `docs(adr): registra despachante próprio no lugar do MediatR` |
 
 ## Erros da IA e como foram percebidos
 
