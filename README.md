@@ -53,7 +53,7 @@ dotnet test
 | `Orders.Api.FunctionalTests` | a Api de ponta a ponta |
 | `Orders.ArchitectureTests` | regra de dependência entre as camadas |
 
-Os projetos de teste ainda estão vazios e são preenchidos junto com cada funcionalidade.
+Os testes chegam junto com cada funcionalidade, então alguns projetos ainda estão vazios. Os do SharedKernel ficam em `Orders.Domain.UnitTests`.
 
 ## Qualidade
 
