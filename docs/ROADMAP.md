@@ -39,7 +39,7 @@ Ser o **serviço de referência em Clean Architecture + DDD + CQRS** do ecossist
 ```
 shopflow-orders/
 ├── src/
-│   ├── Orders.SharedKernel/            # Entity, AggregateRoot, ValueObject, IDomainEvent, Result, Error, StronglyTypedId
+│   ├── Orders.SharedKernel/            # Entity, AggregateRoot, ValueObject, IDomainEvent, Result, Error
 │   ├── Orders.Domain/
 │   │   ├── Orders/
 │   │   │   ├── Order.cs                # raiz do agregado

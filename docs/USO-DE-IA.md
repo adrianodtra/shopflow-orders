@@ -44,8 +44,9 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 28 | 2026-12-27 | Começar o M1 antes do SonarCloud | Aprovado | O dono escolheu essa ordem; o SonarCloud precisa estar pronto até o fim do M1 | issue #9 |
 | 29 | 2026-12-27 | `Result` e `Error`, com conversão automática e Shouldly nos testes | Aprovado | Aceito como proposto | `fb200e6` |
 | 30 | 2026-12-27 | `ValueObject` como `record` abstrato, no lugar da classe com lista de componentes | Aprovado | Aceito como proposto | `14d4c96` |
-| 31 | 2026-12-27 | `Entity` com igualdade por tipo e id, recusando id vazio | Aprovado | Aceito como proposto | commit `feat(kernel): adiciona Entity com igualdade por id` |
-| 32 | 2026-12-27 | Não criar o `StronglyTypedId` previsto no roadmap | Aprovado | Os ids serão `readonly record struct`, como nas convenções | commit `feat(kernel): adiciona Entity com igualdade por id` |
+| 31 | 2026-12-27 | `Entity` com igualdade por tipo e id, recusando id vazio | Aprovado | Aceito como proposto | `8c00e2d` |
+| 32 | 2026-12-27 | Não criar o `StronglyTypedId` previsto no roadmap | Aprovado | Os ids serão `readonly record struct`, como nas convenções | `8c00e2d` |
+| 33 | 2026-12-27 | `AggregateRoot` e `IDomainEvent`, com push e abertura do PR pela IA | Aprovado | O dono escolheu a opção com push, só para este PR | commit `feat(kernel): adiciona AggregateRoot com eventos de domínio` |
 
 ## Erros da IA e como foram percebidos
 
