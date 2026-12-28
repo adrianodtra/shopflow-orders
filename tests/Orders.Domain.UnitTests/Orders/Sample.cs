@@ -15,4 +15,19 @@ internal static class Sample
     public static Quantity QuantityOf(int value) => Quantity.Create(value).Value;
 
     public static Money Brl(long cents) => Money.Create(cents, Currency.Brl).Value;
+
+    public static PaymentId NewPayment() => PaymentId.Create(Guid.NewGuid()).Value;
+
+    /// <summary>ja vem sem o OrderPlaced, pro teste ver so o evento que interessa</summary>
+    public static Order PlacedOrder()
+    {
+        var order = Order.Place(
+            CustomerId.Create(Guid.NewGuid()).Value,
+            Email.Create("ana@example.com").Value,
+            [Line("CANECA-01", 2, 1050)],
+            new FixedClock(new DateTimeOffset(2026, 12, 27, 15, 30, 0, TimeSpan.Zero))).Value;
+        order.ClearDomainEvents();
+
+        return order;
+    }
 }

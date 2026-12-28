@@ -57,8 +57,11 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 41 | 2026-12-27 | `CustomerId` e `PaymentId` como `struct`, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | `51019b0` |
 | 42 | 2026-12-27 | Regras do `Order` em aberto no roadmap: `TimeProvider` como relógio, recusar SKU repetido com preços diferentes e `PlacedAt` no evento | Aprovado | Aceitas como propostas | issue #15 |
 | 43 | 2026-12-27 | `OrderLine` imutável, com subtotal calculado e junção de linhas do mesmo SKU | Aprovado | Aceito como proposto | `019a505` |
-| 44 | 2026-12-27 | `Order.Place` com as invariantes e o evento `OrderPlaced`, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | commit `feat(domain): adiciona Order.Place com as invariantes` |
+| 44 | 2026-12-27 | `Order.Place` com as invariantes e o evento `OrderPlaced`, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | `7e485f9` |
 | 45 | 2026-12-27 | Definir de onde vem o preço do item, já que o serviço não tem catálogo e aceita o de quem chama | Pendente | Decidir até o M2 | |
+| 46 | 2026-12-27 | Regras de pagar e cancelar: erros `AlreadyPaid` e `AlreadyCancelled` no lugar de `InvalidTransition`, e repetir a mesma ação é sucesso | Aprovado | Aceitas como propostas; resolve a contradição entre roadmap e convenções | issue #17 |
+| 47 | 2026-12-27 | `ConfirmPayment` com o evento `OrderPaid`; a recusa de pedido cancelado fica para o commit do `Cancel` | Aprovado | Aceito como proposto | `3b6dce5` |
+| 48 | 2026-12-27 | `Cancel` com motivo e o evento `OrderCancelled`, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | commit `feat(domain): adiciona Cancel ao pedido` |
 
 ## Erros da IA e como foram percebidos
 
