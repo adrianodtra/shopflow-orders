@@ -14,7 +14,7 @@ look() { echo "OLHAR  $1"; }
 
 # $1 = ok, $2 = nivel, $3 = msg, resto = o que achou
 report() {
-  if [ -z "$4" ]; then ok "$1"; else "$2" "$3"; echo "$4" | sed 's/^/         /'; fi
+  if [[ -z "$4" ]]; then ok "$1"; else "$2" "$3"; echo "$4" | sed 's/^/         /'; fi
 }
 
 changed() { git diff --name-only --diff-filter=d "$range" -- "$@"; }
@@ -30,13 +30,13 @@ echo "== $(git rev-parse --short HEAD) contra $base: $(git rev-list --count "$ra
 report "nada fora de commit" fail "tem mudanca fora de commit" "$(git status --porcelain)"
 
 bad_titles=$(git log --no-merges --format=%s "$range" | while IFS= read -r title; do
-  if [ ${#title} -gt 72 ]; then echo "mais de 72: $title"; fi
+  if [[ ${#title} -gt 72 ]]; then echo "mais de 72: $title"; fi
   if ! [[ $title =~ ^(feat|fix|refactor|test|docs|ci|chore|perf|build)(\([a-z-]+\))?!?:\ .+ ]]; then echo "fora do padrao: $title"; fi
 done)
 report "mensagens de commit no padrao" fail "mensagem de commit" "$bad_titles"
 
 report "registro de uso de IA atualizado" fail "docs/USO-DE-IA.md nao mudou" \
-  "$([ -n "$(changed docs/USO-DE-IA.md)" ] || echo "registre as decisoes deste PR")"
+  "$([[ -n "$(changed docs/USO-DE-IA.md)" ]] || echo "registre as decisoes deste PR")"
 
 report "nenhum segredo aparente" fail "parece segredo" \
   "$(added . ':!.claude/skills/autorrevisao/checar.sh' | grep -iE 'BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{30}|AKIA[0-9A-Z]{16}|(password|senha|secret|token|api_?key)["'"'"']?\s*[:=]\s*["'"'"'][^"'"'"'$<{]{6,}')"
@@ -59,7 +59,7 @@ report "sem TODO nem codigo comentado" look "sobra no codigo" \
   "$(added '*.cs' | grep -E '\b(TODO|FIXME|HACK)\b|: *//.*;\s*$')"
 
 report "codigo novo veio com teste" look "src mudou e tests nao" \
-  "$([ -n "$(changed 'src/*.cs')" ] && [ -z "$(changed 'tests/*.cs')" ] && changed 'src/*.cs')"
+  "$([[ -n "$(changed 'src/*.cs')" && -z "$(changed 'tests/*.cs')" ]] && changed 'src/*.cs')"
 
 log=$(mktemp)
 trap 'rm -f "$log"' EXIT
@@ -69,4 +69,4 @@ done
 grep -E '^\s*total:' "$log" | sed 's/^ */       testes, /'
 
 echo "== $failures falha(s)"
-[ "$failures" -eq 0 ]
+[[ "$failures" -eq 0 ]]
