@@ -50,7 +50,8 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 34 | 2026-12-27 | Deixar a autorrevisão do diff só com o dono | Alterado | O dono pediu que a IA rode uma autorrevisão antes de cada PR e marque o checklist | issue #11 |
 | 35 | 2026-12-27 | Comando `/autorrevisao`, com script e roteiro, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | `6cc8710` |
 | 36 | 2026-12-27 | Regras dos value objects que o roadmap não definia: `Money` sem negativo e só `BRL`, formato de `Sku` e `Email`, ids não vazios | Aprovado | Aceitas como propostas | issue #13 |
-| 37 | 2026-12-27 | `Money` e `Currency`, com erro também para soma grande demais | Aprovado | Aceito como proposto | commit `feat(domain): adiciona Money com validação de moeda` |
+| 37 | 2026-12-27 | `Money` e `Currency`, com erro também para soma grande demais | Aprovado | Aceito como proposto | `cfa0dc3` |
+| 38 | 2026-12-27 | `Quantity` com o limite de 100 valendo também para a soma, e `Money.MultiplyBy` | Aprovado | Aceito como proposto | commit `feat(domain): adiciona Quantity e preço por quantidade` |
 
 ## Erros da IA e como foram percebidos
 

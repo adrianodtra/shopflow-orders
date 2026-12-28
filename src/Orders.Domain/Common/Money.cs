@@ -43,4 +43,16 @@ public sealed record Money : ValueObject
 
         return new Money(Cents + other.Cents, Currency);
     }
+
+    public Result<Money> MultiplyBy(Quantity quantity)
+    {
+        ArgumentNullException.ThrowIfNull(quantity);
+
+        if (Cents > long.MaxValue / quantity.Value)
+        {
+            return MoneyErrors.TooLarge;
+        }
+
+        return new Money(Cents * quantity.Value, Currency);
+    }
 }

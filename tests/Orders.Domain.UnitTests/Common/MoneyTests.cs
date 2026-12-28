@@ -53,5 +53,17 @@ public class MoneyTests
     public void Add_WhenSumOverflows_ReturnsError() =>
         Brl(long.MaxValue).Add(Brl(1)).Error.ShouldBe(MoneyErrors.TooLarge);
 
+    [Fact]
+    public void MultiplyBy_WhenResultFits_KeepsTheCurrency() =>
+        Brl(1050).MultiplyBy(Quantity.Create(3).Value).Value.ShouldBe(Brl(3150));
+
+    [Fact]
+    public void MultiplyBy_WhenResultIsTheLargestPossible_ReturnsIt() =>
+        Brl(long.MaxValue / 100).MultiplyBy(Quantity.Create(100).Value).Value.Cents.ShouldBe(long.MaxValue / 100 * 100);
+
+    [Fact]
+    public void MultiplyBy_WhenResultOverflows_ReturnsError() =>
+        Brl((long.MaxValue / 100) + 1).MultiplyBy(Quantity.Create(100).Value).Error.ShouldBe(MoneyErrors.TooLarge);
+
     private static Money Brl(long cents) => Money.Create(cents, Currency.Brl).Value;
 }
