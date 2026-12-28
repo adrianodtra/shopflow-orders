@@ -11,4 +11,8 @@ public static class OrderErrors
     public static readonly Error ConflictingPrices = Error.Validation(
         "Order.ConflictingPrices",
         "O mesmo SKU veio com preços diferentes.");
+
+    public static readonly Error AlreadyPaid = Error.Conflict(
+        "Order.AlreadyPaid",
+        "O pedido já está pago.");
 }

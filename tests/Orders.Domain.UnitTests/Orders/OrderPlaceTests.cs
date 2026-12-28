@@ -95,9 +95,4 @@ public class OrderPlaceTests
 
     private static Result<Order> Place(params OrderLine[] lines) =>
         Order.Place(Customer, CustomerEmail, lines, new FixedClock(Now));
-
-    private sealed class FixedClock(DateTimeOffset now) : TimeProvider
-    {
-        public override DateTimeOffset GetUtcNow() => now;
-    }
 }

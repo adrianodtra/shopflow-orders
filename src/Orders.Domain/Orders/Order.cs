@@ -33,9 +33,13 @@ public sealed class Order : AggregateRoot<OrderId>
 
     public Money Total { get; }
 
-    public OrderStatus Status { get; }
+    public OrderStatus Status { get; private set; }
 
     public DateTimeOffset PlacedAt { get; }
+
+    public PaymentId? PaymentId { get; private set; }
+
+    public DateTimeOffset? PaidAt { get; private set; }
 
     public static Result<Order> Place(
         CustomerId customerId,
@@ -75,6 +79,30 @@ public sealed class Order : AggregateRoot<OrderId>
             new OrderPlaced(order.Id, customerId, email, order.Lines, order.Total, order.PlacedAt));
 
         return order;
+    }
+
+    public Result ConfirmPayment(PaymentId paymentId, TimeProvider clock)
+    {
+        ArgumentNullException.ThrowIfNull(clock);
+
+        if (paymentId == default)
+        {
+            return PaymentIdErrors.Empty;
+        }
+
+        // a fila pode entregar a mesma aprovacao duas vezes
+        if (Status == OrderStatus.Paid)
+        {
+            return PaymentId == paymentId ? Result.Success() : OrderErrors.AlreadyPaid;
+        }
+
+        var paidAt = clock.GetUtcNow();
+        Status = OrderStatus.Paid;
+        PaymentId = paymentId;
+        PaidAt = paidAt;
+        RaiseDomainEvent(new OrderPaid(Id, paymentId, paidAt));
+
+        return Result.Success();
     }
 
     private static Result<List<OrderLine>> MergeBySku(IEnumerable<OrderLine> lines)
