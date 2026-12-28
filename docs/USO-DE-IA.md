@@ -46,7 +46,9 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 30 | 2026-12-27 | `ValueObject` como `record` abstrato, no lugar da classe com lista de componentes | Aprovado | Aceito como proposto | `14d4c96` |
 | 31 | 2026-12-27 | `Entity` com igualdade por tipo e id, recusando id vazio | Aprovado | Aceito como proposto | `8c00e2d` |
 | 32 | 2026-12-27 | Não criar o `StronglyTypedId` previsto no roadmap | Aprovado | Os ids serão `readonly record struct`, como nas convenções | `8c00e2d` |
-| 33 | 2026-12-27 | `AggregateRoot` e `IDomainEvent`, com push e abertura do PR pela IA | Aprovado | O dono escolheu a opção com push, só para este PR | commit `feat(kernel): adiciona AggregateRoot com eventos de domínio` |
+| 33 | 2026-12-27 | `AggregateRoot` e `IDomainEvent`, com push e abertura do PR pela IA | Aprovado | O dono escolheu a opção com push, só para este PR | `e6604bd` |
+| 34 | 2026-12-27 | Deixar a autorrevisão do diff só com o dono | Alterado | O dono pediu que a IA rode uma autorrevisão antes de cada PR e marque o checklist | issue #11 |
+| 35 | 2026-12-27 | Comando `/autorrevisao`, com script e roteiro, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | commit `chore: adiciona autorrevisão do diff antes de cada PR` |
 
 ## Erros da IA e como foram percebidos
 

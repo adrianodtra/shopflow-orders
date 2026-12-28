@@ -12,6 +12,7 @@ Leia `docs/ROADMAP.md` (o plano) e `docs/CONVENCOES.md` (padrões) antes de come
   2. a mensagem, em português, em Conventional Commits, com até 72 caracteres no título.
 - Se build ou teste falhou, avise e não peça aprovação.
 - Registre em `docs/USO-DE-IA.md` o que eu aprovei, alterei ou recusei, com o motivo, e os erros da IA.
+- Antes de cada PR, rode `/autorrevisao` no diff, resolva os achados comigo e só então marque o item no checklist.
 - No último commit do PR, entregue também o `git push` e o título e a descrição do PR. Abra o PR só depois que eu disser que dei push. O merge é meu.
 
 ## Comentários no código

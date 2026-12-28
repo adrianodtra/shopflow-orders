@@ -109,7 +109,7 @@ Variáveis de ambiente padrão: `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_SERVICE_NAM
 - **Conventional Commits:** `feat(orders): cria endpoint POST /orders`, `test(payments): cobre retry do gateway`, `fix:`, `refactor:`, `docs:`, `ci:`, `chore:`.
 - Commits pequenos e com sentido: um PR típico tem de 3 a 8 commits. Nada de `update`, `ajustes` ou `wip` na `main` (use squash quando os commits da branch estiverem bagunçados).
 - **Template de PR** (`.github/pull_request_template.md`): contexto, o que mudou, como testar, checklist (testes, docs, ADR se houver decisão).
-- **Faça autorrevisão de cada PR** antes do merge: comente no próprio diff o que achou e o que mudou. Isso vira evidência de code review.
+- **Autorrevisão antes de cada PR:** a sessão roda `/autorrevisao` no diff, resolve os achados com o dono e põe o resultado na descrição do PR. A revisão do dono antes do merge continua valendo; o que ele achar vira comentário no diff.
 - **Milestones no GitHub** = os marcos do ROADMAP de cada repo. Labels: `feat`, `bug`, `tech-debt`, `docs`, `good first issue`.
 - **Releases** com tag SemVer (`v0.1.0`) ao fim de cada marco, com changelog gerado pelos commits.
 

@@ -19,7 +19,7 @@ Closes #
 - [ ] README e docs atualizados, se mudou algo que eles descrevem
 - [ ] ADR, se houve decisão de arquitetura
 - [ ] `docs/USO-DE-IA.md` atualizado
-- [ ] Autorrevisão feita no diff
+- [ ] `/autorrevisao` rodada no diff, sem achado em aberto
 
 ### DDD e CQRS
 
