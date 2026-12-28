@@ -33,7 +33,8 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 17 | 2026-12-27 | Auto-fix do app no PR do CI, para avisar de falhas | Aprovado | A IA avisa e prepara a correção; commit e push seguem pedindo aprovação | PR #4 |
 | 18 | 2026-12-27 | Proteger a `main`: só por PR, com o check `build` verde e sem force push | Aprovado | Aceito como proposto | regra `protege main` no GitHub |
 | 19 | 2026-12-27 | Fazer os templates antes do SonarCloud | Aprovado | O dono escolheu essa ordem; o SonarCloud depende da conta e do token dele | issue #5 |
-| 20 | 2026-12-27 | Template de PR com checklist geral, de DDD e de Clean Code | Aprovado | Aceito como proposto | commit `chore: adiciona template de PR com checklist` |
+| 20 | 2026-12-27 | Template de PR com checklist geral, de DDD e de Clean Code | Aprovado | Aceito como proposto | `bf292fa` |
+| 21 | 2026-12-27 | Templates de issue, labels e milestones, com push e abertura do PR pela IA | Aprovado | O dono escolheu fazer tudo, só para este PR | commit `chore: adiciona templates de issue` |
 
 ## Erros da IA e como foram percebidos
 
