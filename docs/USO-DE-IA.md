@@ -48,7 +48,9 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 32 | 2026-12-27 | Não criar o `StronglyTypedId` previsto no roadmap | Aprovado | Os ids serão `readonly record struct`, como nas convenções | `8c00e2d` |
 | 33 | 2026-12-27 | `AggregateRoot` e `IDomainEvent`, com push e abertura do PR pela IA | Aprovado | O dono escolheu a opção com push, só para este PR | `e6604bd` |
 | 34 | 2026-12-27 | Deixar a autorrevisão do diff só com o dono | Alterado | O dono pediu que a IA rode uma autorrevisão antes de cada PR e marque o checklist | issue #11 |
-| 35 | 2026-12-27 | Comando `/autorrevisao`, com script e roteiro, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | commit `chore: adiciona autorrevisão do diff antes de cada PR` |
+| 35 | 2026-12-27 | Comando `/autorrevisao`, com script e roteiro, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | `6cc8710` |
+| 36 | 2026-12-27 | Regras dos value objects que o roadmap não definia: `Money` sem negativo e só `BRL`, formato de `Sku` e `Email`, ids não vazios | Aprovado | Aceitas como propostas | issue #13 |
+| 37 | 2026-12-27 | `Money` e `Currency`, com erro também para soma grande demais | Aprovado | Aceito como proposto | commit `feat(domain): adiciona Money com validação de moeda` |
 
 ## Erros da IA e como foram percebidos
 
