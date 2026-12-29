@@ -66,7 +66,10 @@ Só entra decisão que aconteceu de verdade. Sugestão sem resposta fica como pe
 | 50 | 2026-12-27 | Testes de camadas e de setters com `NetArchTest.Rules`, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | `088709e` |
 | 51 | 2026-12-28 | Convenções iguais às do platform (`currency`, filas, retry) e push da IA só a pedido, com push e abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | `89e6827` |
 | 52 | 2026-12-28 | Fazer a análise do SonarCloud pelo CI, e não pela automática, para medir a cobertura | Aprovado | O dono criou a conta e salvou o token direto no GitHub | issue #22 |
-| 53 | 2026-12-28 | Job `sonar` no CI com cobertura pelo Coverlet, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | commit `ci: adiciona análise do SonarCloud com cobertura` |
+| 53 | 2026-12-28 | Job `sonar` no CI com cobertura pelo Coverlet, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | `1f1983a` |
+| 54 | 2026-12-28 | Corrigir os 6 avisos do SonarCloud no `checar.sh` e aceitar o do operador `==` da `Entity`, com o motivo no código | Aprovado | Aceito como proposto; duas entidades com o mesmo id são a mesma, e o `==` segue essa regra | issue #25 |
+| 55 | 2026-12-28 | Usar `[[` no `checar.sh`, sem mudar o comportamento | Aprovado | Aceito como proposto | `f1b4fa9` |
+| 56 | 2026-12-28 | Motivo do operador `==` no `Entity.cs`, e push com abertura do PR pela IA | Aprovado | Push só se a autorrevisão não tiver achados; vale só para este PR | commit `refactor(kernel): registra por que a Entity mantém o ==` |
 
 ## Erros da IA e como foram percebidos
 

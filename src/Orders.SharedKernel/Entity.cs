@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace Orders.SharedKernel;
 
 /// <summary>duas entidades sao a mesma se tiverem o mesmo tipo e id, o resto pode mudar</summary>
@@ -17,6 +19,10 @@ public abstract class Entity<TId>
 
     public TId Id { get; }
 
+    [SuppressMessage(
+        "Blocker Code Smell",
+        "S3875",
+        Justification = "sem isso, a mesma entidade carregada duas vezes daria falso no ==")]
     public static bool operator ==(Entity<TId>? left, Entity<TId>? right) => Equals(left, right);
 
     public static bool operator !=(Entity<TId>? left, Entity<TId>? right) => !Equals(left, right);
